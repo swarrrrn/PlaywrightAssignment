@@ -1,21 +1,26 @@
-# Automation Anywhere Community Cloud – Playwright Automation Assignment
+# Playwright Automation Assignment
 
 ## Overview
 
-This project automates two end-to-end workflows in the **Automation Anywhere Community Cloud** using **Playwright** and follows the **Page Object Model (POM)** design pattern.
+This project is an end-to-end UI automation framework built using **Playwright** and **JavaScript**, following the **Page Object Model (POM)** design pattern.
 
-The project demonstrates scalable UI test automation by separating page interactions from test logic and validating the application's core functionalities through reusable page objects.
+The framework automates the Automation Anywhere Community Control Room and covers the required assignment scenarios:
+
+- Login
+- Create Task Bot
+- Create Form
+- Configure Form Rules
+
+The project is modular, reusable, and easy to maintain.
 
 ---
 
 ## Tech Stack
 
-- **Language:** JavaScript (ES6)
-- **Framework:** Playwright
-- **Design Pattern:** Page Object Model (POM)
-- **Test Runner:** Playwright Test
-- **Environment Variables:** dotenv
-- **Browsers:** Chromium (Primary)
+- Playwright
+- JavaScript (ES6)
+- Node.js
+- Page Object Model (POM)
 
 ---
 
@@ -32,243 +37,162 @@ PlaywrightAssignment/
 │   └── RulesPage.js
 │
 ├── tests/
+│   ├── login.spec.js
 │   ├── taskBot.spec.js
-│   └── formRules.spec.js
+│   ├── form.spec.js
+│   └── rules.spec.js
 │
 ├── playwright.config.js
 ├── package.json
-├── .env
-└── README.md
+├── package-lock.json
+├── README.md
+├── .gitignore
+└── .env
 ```
 
 ---
 
-## Features
+## Test Scenarios
 
-- Page Object Model (POM)
-- Reusable page classes
-- Dynamic test data generation
-- Environment variable support
-- End-to-end UI automation
-- Assertions for application validation
-- Clean and maintainable project structure
+### 1. Login
+
+- Navigate to Automation Anywhere Control Room
+- Login using credentials from `.env`
+- Verify successful login
 
 ---
 
-# Test Scenarios
+### 2. Create Task Bot
 
-## Use Case 1 – Create Task Bot
-
-### Workflow
-
-- Login to Automation Anywhere Community Cloud
-- Navigate to **Automation**
+- Navigate to Automation
 - Create a new Task Bot
-- Enter Task Bot details
-- Open the Task Bot editor
 - Add a Message Box action
-- Save the Task Bot
-- Verify the Task Bot is created successfully
-
-### Validations
-
-- Dashboard loads successfully
-- Automation repository opens
-- Message Box action is added
-- Task Bot is visible in the repository
-- "New" tag is displayed
+- Save the bot
+- Verify the bot exists in the repository
 
 ---
 
-## Use Case 2 – Form Builder & Rules Builder
+### 3. Create Form
 
-### Form Builder
-
-- Login
 - Navigate to Automation
 - Create a new Form
-- Open the Form Editor
-- Drag and drop two TextBox components
-- Configure properties for each TextBox:
-  - Label
-  - Default Value
-  - Minimum Length
-  - Maximum Length
-  - Hint Text
-  - Tooltip
+- Add two Text Box components using drag-and-drop
+- Configure properties for both text boxes
+    - Label
+    - Default Value
+    - Min Length
+    - Max Length
+    - Hint Text
+    - Tooltip
+- Save the form
 
-### Rules Builder
+---
 
-- Navigate to the Rules tab
+### 4. Rules Builder
+
+Automates the complete Rules Builder workflow.
+
+- Open Rules tab
 - Create Rule1
-- Verify Rule1 is expanded
-- Add first condition
-- Add second condition using AND mode
+- Configure conditions
+- Add AND condition
 - Configure Set Value action
 - Create Rule2
 - Create Rule3
 - Save the form
+- Verify rules persist after saving
 
-### Validations
+Assertions include:
 
-- Add Rule button is visible
-- Rule cards are displayed in expanded mode
-- Edit button is present
-- Conditions are configured correctly
-- AND mode selection works
-- Actions are assigned successfully
-- Rule context menu functions correctly
-- Rule2 and Rule3 are visible
-- Rules persist after saving
-
----
-
-# Page Object Model
-
-### LoginPage
-
-Responsible for:
-
-- Application navigation
-- User login
-- Authentication controls
+- Add Rule button visible
+- Rule cards expanded
+- Edit button present
+- Conditions configured
+- AND mode selected
+- Actions assigned
+- Rule creation successful
+- Rules visible after save
 
 ---
 
-### DashboardPage
+## Installation
 
-Responsible for:
-
-- Dashboard validation
-- Opening Automation repository
-
----
-
-### TaskBotPage
-
-Responsible for:
-
-- Creating Task Bots
-- Adding Message Box action
-- Saving Task Bots
-- Repository verification
-
----
-
-### FormPage
-
-Responsible for:
-
-- Creating Forms
-- Opening Form Editor
-- Dragging TextBox components
-- Configuring TextBox properties
-
----
-
-### RulesPage
-
-Responsible for:
-
-- Rules tab navigation
-- Creating rules
-- Configuring conditions
-- Selecting AND/OR logic
-- Configuring actions
-- Saving rules
-- Rule verification
-
----
-
-## Dynamic Test Data
-
-To avoid duplicate resources, unique names are generated using timestamps.
-
-```javascript
-const formName = `Form_${Date.now()}`;
-const botName = `TaskBot_${Date.now()}`;
-```
-
----
-
-# Environment Variables
-
-Create a `.env` file in the project root.
-
-```env
-EMAIL=your_email@example.com
-PASSWORD=your_password
-```
-
----
-
-# Installation
-
-Clone the repository.
+Clone the repository
 
 ```bash
 git clone <repository-url>
 ```
 
-Install dependencies.
+Move into the project
+
+```bash
+cd PlaywrightAssignment
+```
+
+Install dependencies
 
 ```bash
 npm install
 ```
 
-Install Playwright browsers.
+---
 
-```bash
-npx playwright install
+## Environment Variables
+
+Create a `.env` file in the project root.
+
+```
+EMAIL=your_email
+PASSWORD=your_password
 ```
 
 ---
 
-# Running Tests
+## Running Tests
 
-Run all tests.
+Run all tests
 
 ```bash
 npx playwright test
 ```
 
-Run Task Bot test.
+Run Login test
+
+```bash
+npx playwright test tests/login.spec.js
+```
+
+Run Task Bot test
 
 ```bash
 npx playwright test tests/taskBot.spec.js
 ```
 
-Run Form & Rules test.
+Run Form test
 
 ```bash
-npx playwright test tests/formRules.spec.js
+npx playwright test tests/form.spec.js
 ```
 
-Run in headed mode.
+Run Rules test
+
+```bash
+npx playwright test tests/rules.spec.js
+```
+
+Run in headed mode
 
 ```bash
 npx playwright test --headed
 ```
 
-Run using Playwright UI.
+Debug tests
 
 ```bash
-npx playwright test --ui
+npx playwright test --debug
 ```
 
----
-
-# Generate Locators Using Codegen
-
-```bash
-npx playwright codegen https://community.cloud.automationanywhere.digital/#/login
-```
-
----
-
-# Test Reports
-
-Generate and open the Playwright HTML report.
+Generate HTML report
 
 ```bash
 npx playwright show-report
@@ -276,36 +200,48 @@ npx playwright show-report
 
 ---
 
-# Best Practices Followed
+## Framework Design
 
-- Page Object Model (POM)
-- Reusable page objects
-- Dynamic test data
+The framework follows the **Page Object Model (POM)**.
+
+Each page class encapsulates:
+
+- Locators
+- Actions
+- Assertions
+
+This improves:
+
+- Reusability
+- Readability
+- Maintainability
+- Scalability
+
+---
+
+## Features
+
+- Page Object Model architecture
+- Reusable page classes
+- Dynamic test data using timestamps
+- Environment variables for credentials
+- HTML reporting
 - Explicit assertions
-- Separation of page logic and test logic
-- Environment variable management
-- Readable and maintainable project structure
+- Modular and maintainable code
 
 ---
 
-# Notes
+## Assumptions
 
-- Tests are executed sequentially (`workers: 1`) to prevent session conflicts.
-- Dynamic naming prevents duplicate Task Bots and Forms.
-- Assertions are used throughout the project to improve test reliability.
-- Playwright HTML reports can be used to analyze test execution and failures.
+- A valid Automation Anywhere Community account is available.
+- Login credentials are stored in the `.env` file.
+- The user has access to create Task Bots and Forms.
+- Tests are executed sequentially using a single worker to avoid session conflicts.
 
 ---
 
-# Author
+## Author
 
 **Swarn Kumar**
 
-B.Tech – Electronics & Communication Engineering  
-Odisha University of Technology and Research (OUTR)
-
----
-
-# Assignment Summary
-
-This project automates the Automation Anywhere Community Cloud using Playwright and the Page Object Model. It covers Task Bot creation, Form Builder interactions, and Rules Builder automation while following clean coding practices, reusable page objects, dynamic test data generation, and robust UI validations.
+GitHub: https://github.com/swarrrrn
